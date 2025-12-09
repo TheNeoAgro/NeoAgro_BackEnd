@@ -1,87 +1,162 @@
-🚀 Guia Rápido – Executando Projeto Java Spring (Maven) no Windows
-📦 Pré-requisitos
+🧩 1. O que você precisa instalar
 
-Git
+Antes de tudo, instale 3 programas:
 
-Java JDK 21+
+✔ 1. Git
 
-Apache Maven
+Serve para baixar o projeto.
+Baixe aqui: https://git-scm.com/downloads
 
-🛠️ 1. Instalar Java (JDK)
+✔ 2. Java (JDK 21 ou mais)
 
-Baixe o JDK:
-https://www.oracle.com/java/technologies/downloads/
+Java é a linguagem usada no projeto.
+Baixe aqui: https://www.oracle.com/java/technologies/downloads/
 
-Variáveis de ambiente:
+✔ 3. Maven
 
-JAVA_HOME = C:\Program Files\Java\jdk-21
-Path += %JAVA_HOME%\bin
+Maven instala as dependências do projeto.
+Baixe aqui: https://maven.apache.org/download.cgi
 
 
-Verificar:
+Baixe o arquivo ZIP (Binary Zip).
+
+🛠️ 2. Instalar o Java corretamente
+
+Depois de instalar o Java:
+
+Abra o menu iniciar
+
+Procure por: Editar variáveis de ambiente do sistema
+
+Clique em Variáveis de Ambiente
+
+Clique em Novo
+
+Preencha assim:
+
+Nome: JAVA_HOME
+
+Valor: C:\Program Files\Java\jdk-21
+
+Agora vá no Path, clique em Editar → Novo:
+
+%JAVA_HOME%\bin
+
+
+💡 Para testar
+
+Abra o Prompt de Comando e digite:
 
 java -version
-javac -version
 
-🏗️ 2. Instalar Maven
 
-Baixe o ZIP:
-https://maven.apache.org/download.cgi
+Se aparecer a versão, está funcionando.
 
-Extraia em:
+🏗️ 3. Instalar o Maven
+
+Depois de baixar o ZIP do Maven:
+
+Extraia a pasta para
 
 C:\maven\apache-maven-3.9.x
 
 
-Variáveis de ambiente:
+Vá novamente em Variáveis de Ambiente
 
-MAVEN_HOME = C:\maven\apache-maven-3.9.x
-Path += %MAVEN_HOME%\bin
+Clique em Novo
+
+Nome: MAVEN_HOME
+
+Valor: C:\maven\apache-maven-3.9.x
+
+Vá no Path, clique em Editar → Novo e adicione:
+
+%MAVEN_HOME%\bin
 
 
-Verificar:
+💡 Para testar
+
+No Prompt de Comando:
 
 mvn -version
 
-📥 3. Clonar o Projeto
+
+Se aparecer a versão, deu certo.
+
+📥 4. Baixar o projeto do GitHub
+
+Escolha uma pasta no seu computador.
+Clique com o botão direito → Git Bash Here
+
+Digite:
+
 git clone https://github.com/SEU-USUARIO/REPOSITORIO.git
+
+
+Depois entre na pasta:
+
 cd REPOSITORIO
 
-🌿 4. Criar uma Branch
-git checkout -b minha-feature
+🌱 5. Criar sua própria branch
 
-⚙️ 5. Configurar Ambiente do Projeto
+Antes de mexer no código, crie sua cópia de trabalho:
 
-Criar/editar:
+git checkout -b minha-branch
+
+
+📌 Por quê?
+Porque isso evita bagunça e protege o código original.
+
+⚙️ 6. Configurar o arquivo do projeto
+
+O projeto precisa saber onde está o banco de dados.
+
+Crie ou edite:
 
 src/main/resources/application.properties
 
-Exemplo:
 
+Exemplo simples:
+
+server.port=8080
 spring.datasource.url=jdbc:postgresql://localhost:5432/banco
 spring.datasource.username=usuario
 spring.datasource.password=senha
-server.port=8080
 
-📦 6. Instalar Dependências
+📦 7. Instalar as dependências
+
+No terminal, dentro da pasta do projeto:
+
 mvn clean install
 
-🚀 7. Rodar o Projeto
 
-Via Maven:
+Ele vai baixar tudo o que o projeto precisa para funcionar.
+
+🚀 8. Rodar o projeto
+
+Use o comando:
 
 mvn spring-boot:run
 
 
-Ou via JAR:
+Quando terminar de iniciar, abra:
 
-java -jar target/arquivo.jar
+👉 http://localhost:8080
 
+Pronto! O projeto está rodando.
 
-Acesse:
-http://localhost:8080
+💾 9. Seu primeiro commit
 
-💾 8. Primeiro Commit
+Quando você mexer no código:
+
+1. Ver o que mudou
+git status
+
+2. Salvar as mudanças
 git add .
-git commit -m "feat: primeira configuração"
-git push -u origin minha-feature
+
+3. Criar o commit
+git commit -m "minha primeira mudança"
+
+4. Enviar para o GitHub
+git push -u origin minha-branch
