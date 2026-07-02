@@ -1,3 +1,13 @@
+🌱 NeoAgro Back-end 
+
+Integrantes - Kaike Mioranza, - Ricardo Benjamin, - João Pedro Wilges, - Jackson Lopes
+
+Back-end do projeto NeoAgro, desenvolvido em java.
+
+Uma aplicação multiplataforma que foca em gestão de lavouras com uma solução de ponta a ponta. Gerencia o cultivo,agrotoxico,fertilizantes,colheita combate a pragas e doenças, tudo em um só lugar e de qualquer lugar.
+
+
+
 🧩 1. O que você precisa instalar
 
 Antes de tudo, instale 3 programas:
@@ -90,7 +100,7 @@ Clique com o botão direito → Git Bash Here
 
 Digite:
 
-git clone https://github.com/SEU-USUARIO/REPOSITORIO.git
+git clone https://github.com/TheNeoAgro/NeoAgro_BackEnd.git
 
 
 Depois entre na pasta:
