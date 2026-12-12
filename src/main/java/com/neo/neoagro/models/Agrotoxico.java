@@ -35,6 +35,11 @@ public class Agrotoxico {
     @Column(name = "praga_alvo")
     private String pragaAlvo;
 
+    @ManyToOne
+    @JoinColumn(name = "usuario_id")
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    private Usuario usuario;
+
     @CreationTimestamp
     @Column(name = "criado_em", updatable = false)
     private LocalDateTime criadoEm;

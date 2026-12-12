@@ -25,6 +25,7 @@ public class Anotacao {
     // usuario_id integer REFERENCES tb_usuario(id) NOT NULL
     @ManyToOne
     @JoinColumn(name = "usuario_id", nullable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private Usuario usuario;
 
     @Column(nullable = false, columnDefinition = "TEXT")

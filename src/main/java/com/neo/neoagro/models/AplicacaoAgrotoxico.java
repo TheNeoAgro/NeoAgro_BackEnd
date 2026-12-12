@@ -13,6 +13,15 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 public class AplicacaoAgrotoxico {
+    @ManyToOne
+    @JoinColumn(name = "plantacao_id")
+    private Plantacao plantacao;
+
+    private Double quantidadeUtilizada;
+    private String unidade;
+    private String finalidade;
+    private String ocorrencia;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -30,6 +39,7 @@ public class AplicacaoAgrotoxico {
     // tecnico_id integer REFERENCES tb_usuario(id)
     @ManyToOne
     @JoinColumn(name = "tecnico_id")
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private Usuario tecnico;
 
     @Column(name = "area_aplicacao")

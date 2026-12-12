@@ -21,7 +21,13 @@ public class Terreno {
     // usuario_id integer REFERENCES tb_usuario(id) NOT NULL
     @ManyToOne
     @JoinColumn(name = "usuario_id", nullable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private Usuario usuario;
+
+    private String apelido;
+    private String municipio;
+    private String uf;
+    private Double areaTotal;
 
     @Column(name = "registro_cartorio")
     private String registroCartorio;

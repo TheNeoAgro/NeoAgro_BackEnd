@@ -8,7 +8,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-@CrossOrigin(origins = "http://localhost:3000")
 @RestController
 @RequestMapping("/api/usuarios")
 public class UsuarioController {
@@ -31,10 +30,6 @@ public class UsuarioController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Usuario create(@RequestBody Usuario model) {
-        System.out.println("=== USUÁRIO RECEBIDO ===");
-        System.out.println(model); // agora mostra os campos!
-        System.out.println("Email específico: " + model.getEmail());
-        System.out.println("========================");
         return service.create(model);
     }
 

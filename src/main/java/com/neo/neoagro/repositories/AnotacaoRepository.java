@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface AnotacaoRepository extends JpaRepository<Anotacao, Integer> {
+    java.util.List<Anotacao> findAllByTerreno_Usuario_Id(Integer usuarioId);
 }

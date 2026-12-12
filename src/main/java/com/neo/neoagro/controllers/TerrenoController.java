@@ -8,7 +8,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-@CrossOrigin(origins = "http://localhost:3000")
 @RestController
 @RequestMapping("/api/terrenos")
 public class TerrenoController {
@@ -31,7 +30,6 @@ public class TerrenoController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Terreno create( @RequestBody Terreno terreno) {
-        System.out.println("TERRENO RECEBIDO: " + terreno);
         return service.create(terreno);
     }
 

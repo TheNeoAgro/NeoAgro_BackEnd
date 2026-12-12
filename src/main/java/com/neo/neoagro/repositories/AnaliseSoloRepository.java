@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface AnaliseSoloRepository extends JpaRepository<AnaliseSolo, Integer> {
+    java.util.List<AnaliseSolo> findAllByTerreno_Usuario_Id(Integer usuarioId);
 }

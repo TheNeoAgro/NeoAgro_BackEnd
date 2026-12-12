@@ -26,6 +26,7 @@ replay_pid*
 /.idea
 /.mvn
 /target
+/.local
 mvnw
 mvnw.cmd
 

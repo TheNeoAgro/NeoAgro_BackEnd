@@ -1,51 +1,33 @@
 package com.neo.neoagro.services;
-
 import com.neo.neoagro.models.Usuario;
 import com.neo.neoagro.repositories.UsuarioRepository;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 import java.util.Optional;
-
 @Service
 public class UsuarioService {
-
-    @Autowired
-    private UsuarioRepository repository;
-
-    public List<Usuario> findAll() {
-        return repository.findAll();
-    }
-
-    public Optional<Usuario> findById(Integer id) {
-        return repository.findById(id);
-    }
-
-    @Transactional
+    @Autowired private UsuarioRepository repository;
+    @Autowired private AcessoService acesso;
+    public List<Usuario> findAll() { return List.of(acesso.atual()); }
+    public Optional<Usuario> findById(Integer id) { return repository.findById(id).filter(acesso::pertence); }
     public Usuario create(Usuario model) {
-        return repository.save(model);
+        throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Ative a conta com um código de acesso fornecido pelo administrador.");
     }
-
     @Transactional
-    public Optional<Usuario> update(Integer id, Usuario modelDetails) {
-        return repository.findById(id)
-                .map(existingModel -> {
-                    // Copia as propriedades do modelDetails para o existingModel,
-                    // ignorando o campo 'id' para evitar problemas de persistência.
-                    BeanUtils.copyProperties(modelDetails, existingModel, "id");
-                    return repository.save(existingModel);
-                });
+    public Optional<Usuario> update(Integer id, Usuario dados) {
+        return findById(id).map(usuario -> {
+            acesso.texto(dados.getNome(), "seu nome");
+            usuario.setNome(dados.getNome().trim());
+            usuario.setTelefone(dados.getTelefone());
+            usuario.setDataNascimento(dados.getDataNascimento());
+            return repository.save(usuario);
+        });
     }
-
-    @Transactional
     public boolean delete(Integer id) {
-        if (repository.existsById(id)) {
-            repository.deleteById(id);
-            return true;
-        }
-        return false;
+        throw new ResponseStatusException(HttpStatus.FORBIDDEN, "A exclusão de contas não está disponível nesta versão.");
     }
 }

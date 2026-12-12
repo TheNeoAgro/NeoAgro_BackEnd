@@ -31,6 +31,11 @@ public class Fertilizante {
     @Column(name = "dosagem_recomendada")
     private String dosagemRecomendada;
 
+    @ManyToOne
+    @JoinColumn(name = "usuario_id")
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    private Usuario usuario;
+
     @CreationTimestamp
     @Column(name = "criado_em", updatable = false)
     private LocalDateTime criadoEm;

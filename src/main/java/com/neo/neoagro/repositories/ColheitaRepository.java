@@ -6,4 +6,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ColheitaRepository extends JpaRepository<Colheita, Integer> {
+    boolean existsByPlantacao_Id(Integer plantacaoId);
+    java.util.List<Colheita> findAllByTerreno_Usuario_Id(Integer usuarioId);
 }

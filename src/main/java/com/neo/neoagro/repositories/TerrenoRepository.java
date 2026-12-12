@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface TerrenoRepository extends JpaRepository<Terreno, Integer> {
+    java.util.List<Terreno> findAllByUsuario_Id(Integer usuarioId);
 }

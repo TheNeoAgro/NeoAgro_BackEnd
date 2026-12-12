@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface AgrotoxicoRepository extends JpaRepository<Agrotoxico, Integer> {
+    java.util.List<Agrotoxico> findAllByUsuario_Id(Integer usuarioId);
 }

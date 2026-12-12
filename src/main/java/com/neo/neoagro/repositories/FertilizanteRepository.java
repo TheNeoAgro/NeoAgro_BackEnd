@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface FertilizanteRepository extends JpaRepository<Fertilizante, Integer> {
+    java.util.List<Fertilizante> findAllByUsuario_Id(Integer usuarioId);
 }

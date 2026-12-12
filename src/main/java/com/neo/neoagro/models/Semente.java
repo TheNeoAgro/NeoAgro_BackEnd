@@ -28,6 +28,11 @@ public class Semente {
 
     private LocalDate validade;
 
+    @ManyToOne
+    @JoinColumn(name = "usuario_id")
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    private Usuario usuario;
+
     @CreationTimestamp
     @Column(name = "criado_em", updatable = false)
     private LocalDateTime criadoEm;

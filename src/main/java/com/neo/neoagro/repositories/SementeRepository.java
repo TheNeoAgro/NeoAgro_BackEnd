@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface SementeRepository extends JpaRepository<Semente, Integer> {
+    java.util.List<Semente> findAllByUsuario_Id(Integer usuarioId);
 }

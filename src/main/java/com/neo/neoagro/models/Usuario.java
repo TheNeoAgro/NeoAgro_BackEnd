@@ -15,7 +15,6 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor   // ADICIONE ESTA LINHA
 @AllArgsConstructor  // (opcional, mas bom ter)
-@ToString
 public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,7 +27,12 @@ public class Usuario {
     private String email;
 
     @Column(nullable = false)
+    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY)
     private String senha;
+
+    private String perfil = "AGRICULTOR";
+
+    private Boolean termosAceitos = false;
 
     @Column(name = "data_nascimento")
     private LocalDate dataNascimento;
